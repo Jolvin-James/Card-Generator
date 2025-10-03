@@ -7,7 +7,7 @@ import { toBlob } from 'html-to-image';
  * @param {HTMLElement} node - The DOM node to convert to a PNG.
  * @param {string} filename - The desired name for the downloaded file.
  */
-export const downloadPNG = (node, filename = 'business-card.png') => {
+export const downloadPNG = (node, filename = 'personal-card.png') => {
   toBlob(node, { cacheBust: true, pixelRatio: 2 })
     .then((blob) => {
       if (blob) {
@@ -24,7 +24,7 @@ export const downloadPNG = (node, filename = 'business-card.png') => {
  * @param {SVGSVGElement} svgElement - The inline SVG element to download.
  * @param {string} filename - The desired name for the downloaded file.
  */
-export const downloadSVG = (svgElement, filename = 'business-card.svg') => {
+export const downloadSVG = (svgElement, filename = 'personal-card.svg') => {
   if (!svgElement) {
     console.error('SVG element not found for download.');
     return;

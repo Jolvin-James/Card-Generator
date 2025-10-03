@@ -28,7 +28,7 @@ function App() {
   // Download as PNG
   const handleDownloadPng = () => {
     if (cardRef.current) {
-      downloadPNG(cardRef.current, "business-card.png");
+      downloadPNG(cardRef.current, "personal-card.png");
     }
   };
 
@@ -37,7 +37,7 @@ function App() {
       <div className="container mx-auto p-4 md:p-8">
         <header className="text-center mb-8">
           <h1 className="text-4xl font-bold text-gray-800">
-            Personal Business Card
+            Your Personal Card
           </h1>
         </header>
 
