@@ -1,0 +1,111 @@
+/* src/components/Terminal.css */
+.terminalWrapper {
+  display: flex;
+  flex-direction: column;
+  background: #141410;
+  box-sizing: border-box;
+  border-radius: 12px;
+  position: relative;
+  width: 420px; /* business-card-like width */
+  height: 260px; /* card-like height */
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 20px rgba(7,7,7,0.35);
+  margin: 0 auto;
+}
+
+/* small modifier if used elsewhere */
+.card-like-terminal {
+  max-width: 100%;
+}
+
+/* window bar */
+.terminalWindow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 34px;
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.02);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+}
+
+.terminalWindow i {
+  width: 12px;
+  height: 12px;
+  font-size: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The three mac buttons */
+.close { background: #f5222d; }
+.resize { background: #ffc53d; }
+.minimize { background: #52c41a; }
+
+.terminalWindow p {
+  margin-left: 6px;
+  margin-right: auto;
+  font: normal 500 12px "-apple-system", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #d9d9d9;
+}
+
+/* terminal body */
+.terminalBody {
+  display: flex;
+  width: 100%;
+  background: #0f1720; /* a slightly darker inner color for contrast */
+  box-sizing: border-box;
+  color: #fff;
+  flex: 1 1 auto;
+  padding: 12px;
+}
+
+/* inner area that scrolls if lines overflow */
+.terminal {
+  box-sizing: border-box;
+  padding-right: 8px;
+  overflow: hidden;
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* each log line */
+.terminalLine {
+  width: 100%;
+  margin: 2px 0;
+  font: normal 600 13px/18px "ui-monospace", "Menlo", monospace;
+  color: #e6eef6; /* light text */
+  letter-spacing: 0.2px;
+}
+
+/* smaller lighter label text for the "values" - optional */
+/* You can style parts differently with spans if needed. */
+
+.terminalEnd {
+  background: currentColor;
+  width: 2px;
+  height: 18px;
+  margin-top: 8px;
+  animation: terminalAnimation 750ms infinite linear;
+  align-self: flex-start;
+}
+
+/* blinking */
+@keyframes terminalAnimation {
+  0% { opacity: 0; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(0); }
+}
+
+/* custom scrollbar */
+.terminal::-webkit-scrollbar { width: 6px; }
+.terminal::-webkit-scrollbar-track { background: rgba(0,0,0,0.12); border-radius: 8px; }
+.terminal::-webkit-scrollbar-thumb { border-radius: 8px; background: rgba(255,255,255,0.06); }
